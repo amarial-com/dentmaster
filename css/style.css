@@ -113,7 +113,7 @@ h3 { font-size: 1.3rem; line-height: 1.25; }
 
 .hero { position: relative; isolation: isolate; display: grid; align-items: center; background: var(--paper); }
 .hero-image { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 65%; }
-.hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 25%; }
+.hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 12%; }
 .hero-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper), rgba(253, 252, 249, .92) 8%, rgba(253, 252, 249, .37) 27%, transparent 48%); }
 .hero-inner { padding-block: clamp(3.75rem, 4.5vw, 6.5rem); }
 .hero-copy { width: min(54%, 47rem); }
@@ -156,31 +156,33 @@ h3 { font-size: 1.3rem; line-height: 1.25; }
 .service-card { display: flex; flex-direction: column; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
 .service-card img { width: 100%; aspect-ratio: 1.68; object-fit: cover; }
 .service-copy { display: flex; flex: 1; flex-direction: column; align-items: start; padding: clamp(1rem, 1.8vw, 1.65rem); }
-.service-copy p, .doctor-card p { margin-top: .5rem; color: var(--muted); }
+.service-copy p { margin-top: .5rem; color: var(--muted); }
 .service-copy p { margin-bottom: 1rem; }
 .service-button { position: relative; align-self: end; width: 1.375rem; min-height: 1.375rem; margin-top: auto; padding: 0; font-size: .875rem; line-height: 1; }
 .service-button::before { position: absolute; inset: -.375rem; content: ""; }
 .doctors, .prices-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr); align-items: center; gap: clamp(1.75rem, 4vw, 4.5rem); }
 .doctor-grid {
-  --doctor-visible: 3;
-  --doctor-gap: clamp(.8rem, 1.7vw, 1.8rem);
+  --carousel-visible: 3;
+  --carousel-gap: clamp(.8rem, 1.7vw, 1.8rem);
   display: grid;
-  grid-template-columns: repeat(var(--doctor-visible), minmax(0, 1fr));
-  gap: var(--doctor-gap);
+  grid-template-columns: repeat(var(--carousel-visible), minmax(0, 1fr));
+  gap: var(--carousel-gap);
 }
-.doctor-slider.is-ready { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--doctor-gap, 1rem); }
-.doctor-slider.is-ready .doctor-viewport { overflow: clip; }
-.doctor-slider.is-ready .doctor-grid {
+.doctor-slider.is-ready { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--carousel-gap, 1rem); }
+.carousel.is-ready .carousel-viewport { overflow: clip; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; }
+.carousel.is-ready .carousel-viewport.is-dragging { cursor: grabbing; }
+.carousel.is-ready .carousel-track {
   grid-template-columns: none;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - (var(--doctor-visible) - 1) * var(--doctor-gap)) / var(--doctor-visible));
-  transform: translateX(var(--doctor-offset, 0px));
+  grid-auto-columns: calc((100% - (var(--carousel-visible, 1) - 1) * var(--carousel-gap, 1rem)) / var(--carousel-visible, 1));
+  transform: translate3d(var(--carousel-offset, 0px), 0, 0);
 }
-.doctor-slider.is-ready .doctor-grid.is-moving { transition: transform .36s ease; }
+.carousel.is-ready .carousel-track.is-sliding { transition: transform .52s cubic-bezier(.25, .65, .25, 1); }
 .doctor-arrows { display: grid; gap: .55rem; }
-.doctor-portrait { aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius); background: var(--cream); }
+.doctor-portrait { aspect-ratio: 3 / 5; overflow: hidden; border-radius: var(--radius); background: var(--cream); }
 .doctor-portrait img { width: 100%; height: 100%; object-fit: cover; transform-origin: center 32%; }
-.doctor-card h3 { margin-top: .9rem; }
+.doctor-card h3 { margin-top: .9rem; overflow-wrap: anywhere; }
+.doctor-card p { margin-top: .5rem; color: var(--muted); overflow-wrap: anywhere; }
 .technologies {
   display: grid;
   grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
@@ -224,9 +226,6 @@ h3 { font-size: 1.3rem; line-height: 1.25; }
 .reviews-note { font-size: .875rem; }
 .reviews-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 1rem; min-width: 0; }
 :is(.review-list, .technology-slides) { display: grid; gap: 1rem; }
-:is(.review-list, .technology-slides).is-carousel { grid-template-columns: minmax(0, 1fr); overflow: clip; }
-:is(.review-list, .technology-slides).is-carousel > article { grid-area: 1 / 1; }
-:is(.review-list, .technology-slides).is-carousel > article[inert] { visibility: hidden; }
 .review { display: grid; grid-template-columns: minmax(0, .67fr) minmax(0, 1fr); min-height: 14rem; border-radius: var(--radius); overflow: hidden; background: linear-gradient(110deg, var(--paper), var(--white)); }
 .review-portrait { height: 14rem; overflow: hidden; border-radius: var(--radius); background: var(--cream); }
 .review-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
@@ -410,7 +409,7 @@ h3 { font-size: 1.3rem; line-height: 1.25; }
   .about { grid-template-columns: 1fr; }
   .about-copy { grid-row: 1; }
   .service-treatment-grid { grid-template-columns: 1fr; }
-  .doctor-grid { --doctor-visible: 2; }
+  .doctor-grid { --carousel-visible: 2; }
   .doctor-slider.is-ready { gap: .65rem; }
   .technology-slider { grid-template-columns: minmax(0, 1fr); }
   .technology-arrows { display: flex; justify-self: end; padding-bottom: 0; }
@@ -421,7 +420,7 @@ h3 { font-size: 1.3rem; line-height: 1.25; }
   .why-us-points li:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .reviews-slider { grid-template-columns: minmax(0, 1fr); grid-template-areas: "all" "list" "arrows"; }
   .review-tools { display: contents; }
-  .review-list { grid-area: list; }
+  .review-viewport { grid-area: list; }
   .reviews-all { grid-area: all; justify-self: end; }
   .review-arrows { grid-area: arrows; justify-self: end; }
   .appointment { padding-bottom: 49vw; }
@@ -448,10 +447,11 @@ h3 { font-size: 1.3rem; line-height: 1.25; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .doctor-portrait img { transition: transform .35s ease; }
-  .doctor-portrait:hover img { transform: scale(1.06); }
+  .doctor-viewport:not(.is-dragging) .doctor-portrait:hover img { transform: scale(1.06); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button, .menu-toggle, .dialog-close, .site-header, .header-inner, .doctor-slider.is-ready .doctor-grid.is-moving, .faq.is-ready .faq-panel { transition: none; }
+  .button, .menu-toggle, .dialog-close, .site-header, .header-inner, .faq.is-ready .faq-panel { transition: none; }
+  .carousel.is-ready .carousel-track.is-sliding { transition-duration: .18s; }
 }

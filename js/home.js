@@ -1,110 +1,192 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const doctorSlider = document.querySelector('.doctor-slider');
-const doctorViewport = doctorSlider.querySelector('.doctor-viewport');
-const doctorGrid = doctorSlider.querySelector('.doctor-grid');
-const doctorCards = [...doctorGrid.querySelectorAll('.doctor-card')];
-const doctorArrows = doctorSlider.querySelector('.doctor-arrows');
-const [previousDoctor, nextDoctor] = doctorArrows.querySelectorAll('button');
-const doctorStatus = doctorSlider.querySelector('.doctor-status');
-let firstDoctor = 0;
 
-function renderDoctors(step = 0) {
-  const visible = Number(getComputedStyle(doctorGrid).getPropertyValue('--doctor-visible'));
-  const lastStart = Math.max(0, doctorCards.length - visible);
-  firstDoctor = Math.min(lastStart, Math.max(0, firstDoctor + step));
-  const offset = doctorCards[firstDoctor].getBoundingClientRect().left - doctorGrid.getBoundingClientRect().left;
+function createCarousel(carousel, label) {
+  const viewport = carousel.querySelector('.carousel-viewport');
+  const track = carousel.querySelector('.carousel-track');
+  const slides = [...track.children];
+  const arrows = carousel.querySelector('.carousel-arrow').parentElement;
+  const [previous, next] = arrows.querySelectorAll('.carousel-arrow');
+  const status = carousel.querySelector('[role="status"]');
+  const moves = [];
+  let activeIndex = 0;
+  let expanded = false;
+  let finishMove = null;
+  let drag = null;
+  let stepWidth = 0;
+  let viewportWidth = 0;
+  let offset = 0;
 
-  doctorGrid.classList.toggle('is-moving', step !== 0);
-  doctorGrid.style.setProperty('--doctor-offset', `${-offset}px`);
-  previousDoctor.setAttribute('aria-disabled', String(firstDoctor === 0));
-  nextDoctor.setAttribute('aria-disabled', String(firstDoctor === lastStart));
-  doctorCards.forEach((card, index) => {
-    card.inert = index < firstDoctor || index >= firstDoctor + visible;
-  });
-  if (step) {
-    doctorStatus.textContent = `Врачи ${firstDoctor + 1}–${Math.min(firstDoctor + visible, doctorCards.length)} из ${doctorCards.length}`;
-  }
-}
-
-previousDoctor.addEventListener('click', () => {
-  if (previousDoctor.getAttribute('aria-disabled') !== 'true') renderDoctors(-1);
-});
-nextDoctor.addEventListener('click', () => {
-  if (nextDoctor.getAttribute('aria-disabled') !== 'true') renderDoctors(1);
-});
-
-doctorSlider.classList.add('is-ready');
-doctorArrows.hidden = false;
-renderDoctors();
-new ResizeObserver(() => renderDoctors()).observe(doctorViewport);
-
-function createCarousel(list, arrows, status, label) {
-  const slides = [...list.children];
-  let activeSlide = 0;
-  let animations = [];
-
-  function render(showAll = false) {
-    animations.forEach(animation => animation.cancel());
-    animations = [];
-    list.classList.toggle('is-carousel', !showAll);
-    slides.forEach((slide, index) => {
-      slide.inert = !showAll && index !== activeSlide;
+  function renderSlides() {
+    const visible = Number(getComputedStyle(track).getPropertyValue('--carousel-visible')) || 1;
+    [...track.children].forEach((slide, index) => {
+      slide.inert = index === 0 || index > visible;
     });
-    arrows.hidden = showAll;
+    for (const index of [0, visible + 1]) {
+      const image = track.children[index]?.querySelector('img');
+      if (image) image.loading = 'eager';
+    }
   }
 
-  for (const arrow of arrows.querySelectorAll('[data-slide-step]')) {
-    arrow.addEventListener('click', () => {
-      const outgoing = slides[activeSlide];
-      const step = Number(arrow.dataset.slideStep);
-      activeSlide = (activeSlide + step + slides.length) % slides.length;
-      render();
+  function measureStep() {
+    const [before, first] = track.children;
+    viewportWidth = viewport.clientWidth;
+    stepWidth = first.getBoundingClientRect().left - before.getBoundingClientRect().left;
+  }
 
-      if (!reducedMotion.matches) {
-        const incoming = slides[activeSlide];
-        const timing = { duration: 360, easing: 'ease' };
-        animations = [
-          outgoing.animate([
-            { transform: 'translateX(0)', visibility: 'visible' },
-            { transform: `translateX(${-step * 100}%)`, visibility: 'visible' },
-          ], timing),
-          incoming.animate([
-            { transform: `translateX(${step * 100}%)` },
-            { transform: 'translateX(0)' },
-          ], timing),
-        ];
+  function setOffset(value) {
+    offset = value;
+    track.style.setProperty('--carousel-offset', `${offset - stepWidth}px`);
+  }
+
+  function clampOffset(value) {
+    return Math.max(-stepWidth, Math.min(stepWidth, value));
+  }
+
+  function playMove() {
+    if (expanded || finishMove || drag || !moves.length) return;
+
+    const step = moves.shift();
+
+    function finish() {
+      if (finishMove !== finish) return;
+      finishMove = null;
+      track.classList.remove('is-sliding');
+      if (step > 0) track.append(track.firstElementChild);
+      if (step < 0) track.prepend(track.lastElementChild);
+      setOffset(0);
+      renderSlides();
+      if (step) {
+        activeIndex = slides.indexOf(track.children[1]);
+        status.textContent = `${label} ${activeIndex + 1} из ${slides.length}`;
       }
-      status.textContent = `${label} ${activeSlide + 1} из ${slides.length}`;
-    });
+      playMove();
+    }
+
+    finishMove = finish;
+    const target = -step * stepWidth;
+    if (Math.abs(target - offset) < .1) {
+      finish();
+      return;
+    }
+
+    track.getBoundingClientRect();
+    track.classList.add('is-sliding');
+    setOffset(target);
+    const transition = track.getAnimations().find(animation => animation.transitionProperty === 'transform');
+    if (transition) transition.finished.then(finish, finish);
+    else finish();
   }
 
-  render();
-  return render;
+  function queueMove(step) {
+    moves.push(step);
+    playMove();
+  }
+
+  function clearDrag() {
+    if (!drag) return;
+    const { id } = drag;
+    drag = null;
+    viewport.classList.remove('is-dragging');
+    if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+  }
+
+  function endDrag(event, cancelled) {
+    if (drag?.id !== event.pointerId) return;
+    if (!drag.horizontal) {
+      clearDrag();
+      playMove();
+      return;
+    }
+    const distance = offset;
+    const speed = Math.abs(distance) / Math.max(1, event.timeStamp - drag.startTime);
+    const swipe = Math.abs(distance) >= Math.min(28, stepWidth * .2) && speed >= .35;
+    const advance = !cancelled && (swipe || Math.abs(distance) >= stepWidth / 2);
+    clearDrag();
+    moves.unshift(advance ? -Math.sign(distance) : 0);
+    playMove();
+  }
+
+  function setExpanded(showAll) {
+    expanded = showAll;
+    moves.length = 0;
+    finishMove = null;
+    clearDrag();
+    track.classList.remove('is-sliding');
+    carousel.classList.toggle('is-ready', !showAll);
+    arrows.hidden = showAll;
+
+    if (showAll) {
+      track.append(...slides);
+      slides.forEach(slide => { slide.inert = false; });
+      return;
+    }
+
+    // Keep one slide before the current one so either direction can wrap.
+    const start = (activeIndex + slides.length - 1) % slides.length;
+    track.append(...slides.slice(start), ...slides.slice(0, start));
+    measureStep();
+    setOffset(0);
+    renderSlides();
+  }
+
+  previous.addEventListener('click', () => queueMove(-1));
+  next.addEventListener('click', () => queueMove(1));
+  viewport.addEventListener('dragstart', event => {
+    if (!expanded) event.preventDefault();
+  });
+  viewport.addEventListener('pointerdown', event => {
+    if (expanded || !event.isPrimary || event.button !== 0 || finishMove || drag) return;
+    drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, startTime: event.timeStamp, horizontal: event.pointerType === 'mouse' };
+    viewport.classList.toggle('is-dragging', drag.horizontal);
+    viewport.setPointerCapture(event.pointerId);
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const horizontal = event.clientX - drag.startX;
+    if (!drag.horizontal) {
+      const vertical = event.clientY - drag.startY;
+      if (Math.max(Math.abs(horizontal), Math.abs(vertical)) < 8) return;
+      if (Math.abs(vertical) >= Math.abs(horizontal)) {
+        clearDrag();
+        playMove();
+        return;
+      }
+      drag.horizontal = true;
+      viewport.classList.add('is-dragging');
+    }
+    setOffset(clampOffset(horizontal));
+  });
+  viewport.addEventListener('pointerup', event => endDrag(event, false));
+  viewport.addEventListener('pointercancel', event => endDrag(event, true));
+  viewport.addEventListener('lostpointercapture', event => endDrag(event, true));
+
+  setExpanded(false);
+  new ResizeObserver(() => {
+    if (expanded || viewport.clientWidth === viewportWidth) return;
+    measureStep();
+    if (finishMove) finishMove();
+    else {
+      setOffset(clampOffset(offset));
+      renderSlides();
+    }
+  }).observe(viewport);
+
+  return setExpanded;
 }
 
-const technologies = document.querySelector('.technology-slider');
-createCarousel(
-  technologies.querySelector('.technology-slides'),
-  technologies.querySelector('.technology-arrows'),
-  technologies.querySelector('.technology-status'),
-  'Оборудование'
-);
+createCarousel(document.querySelector('.doctor-slider'), 'Первый портрет в ряду —');
+createCarousel(document.querySelector('.technology-slider'), 'Оборудование');
 
 const reviews = document.querySelector('.reviews-slider');
 const reviewTools = reviews.querySelector('.review-tools');
 const reviewToggle = reviews.querySelector('.reviews-all');
-const renderReviews = createCarousel(
-  reviews.querySelector('.review-list'),
-  reviews.querySelector('.review-arrows'),
-  reviews.querySelector('.review-status'),
-  'Отзыв'
-);
+const setReviewsExpanded = createCarousel(reviews, 'Отзыв');
 
 reviewToggle.addEventListener('click', () => {
   const showAll = reviewToggle.getAttribute('aria-expanded') !== 'true';
   reviewToggle.setAttribute('aria-expanded', String(showAll));
   reviewToggle.firstChild.textContent = showAll ? 'Свернуть отзывы ' : 'Все отзывы ';
-  renderReviews(showAll);
+  setReviewsExpanded(showAll);
 });
 
 reviewTools.hidden = false;

@@ -6,9 +6,9 @@
   <meta name="description" content="DENT MASTER Family Clinic — семейная стоматология. Услуги, специалисты и запись на приём.">
   <title>DENT MASTER — семейная стоматология</title>
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=carousel-gestures">
   <script src="js/main.js" defer></script>
-  <script src="js/home.js" defer></script>
+  <script src="js/home.js?v=carousel-gestures" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -70,7 +70,7 @@
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-image">
-        <img src="img/hero.webp" width="1536" height="1024" alt="Врач в светлом стоматологическом кабинете" fetchpriority="high">
+        <img src="img/hero-clinic-portrait-ivory.webp" width="1536" height="1024" alt="Врач в светлом стоматологическом кабинете" fetchpriority="high">
       </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
@@ -93,7 +93,7 @@
     </ul>
 
     <section class="section wrap about" id="clinic">
-      <img src="img/clinic.webp" width="393" height="235" alt="Светлая приёмная клиники с мраморной стойкой и белыми цветами" loading="lazy">
+      <img src="img/clinic-reception-wall-logo-bright.webp" width="1264" height="800" alt="Приёмная DENT MASTER с золотым логотипом на деревянной стене" loading="lazy">
       <div class="about-copy">
         <p class="eyebrow eyebrow-line">О клинике</p>
         <h2><span lang="en">DENT MASTER FAMILY CLINIC</span> — стоматология нового уровня</h2>
@@ -158,28 +158,68 @@
         <p>Наши врачи — эксперты с многолетним опытом, которые постоянно повышают квалификацию и применяют передовые методики лечения.</p>
         <a class="button button-arrow" href="#doctor-profiles">Познакомиться с врачами <span aria-hidden="true">→</span></a>
       </div>
-      <div class="doctor-slider">
-        <div class="doctor-viewport" id="doctor-profiles" tabindex="-1">
-          <div class="doctor-grid" id="doctor-list">
+      <div class="doctor-slider carousel">
+        <div class="doctor-viewport carousel-viewport" id="doctor-profiles" tabindex="-1">
+          <div class="doctor-grid carousel-track" id="doctor-list">
             <article class="doctor-card">
-              <div class="doctor-portrait"><img src="img/doctor-orthopedist-waist.webp" width="640" height="960" alt="" loading="lazy"></div>
-              <h3>Алексей Иванов</h3>
-              <p>Стоматолог-ортопед</p>
-            </article>
-            <article class="doctor-card">
-              <div class="doctor-portrait"><img src="img/doctor-therapist-waist.webp" width="640" height="960" alt="" loading="lazy"></div>
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8355-beige.webp" width="933" height="1555" alt="Портрет врача" loading="lazy"></div>
               <h3>Мария Петрова</h3>
               <p>Стоматолог-терапевт</p>
             </article>
             <article class="doctor-card">
-              <div class="doctor-portrait"><img src="img/doctor-surgeon-waist.webp" width="640" height="960" alt="" loading="lazy"></div>
-              <h3>Дмитрий Смирнов</h3>
-              <p>Стоматолог-хирург</p>
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8357-beige.webp" width="755" height="1259" alt="Портрет врача" loading="lazy"></div>
+              <h3>Дарья Орлова</h3>
+              <p>Стоматолог-ортодонт</p>
             </article>
             <article class="doctor-card">
-              <div class="doctor-portrait"><img src="img/doctor-orthodontist-waist.webp" width="640" height="960" alt="" loading="lazy"></div>
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8359-beige.webp" width="727" height="1212" alt="Портрет врача" loading="lazy"></div>
               <h3>Елена Соколова</h3>
               <p>Стоматолог-ортодонт</p>
+            </article>
+            <article class="doctor-card">
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8362-beige.webp" width="926" height="1544" alt="Портрет врача" loading="lazy"></div>
+              <h3>Анна Морозова</h3>
+              <p>Стоматолог-терапевт</p>
+            </article>
+            <article class="doctor-card">
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8363-beige-reframed.webp" width="876" height="1460" alt="Портрет врача" loading="lazy"></div>
+              <h3>Ирина Волкова</h3>
+              <p>Стоматолог-ортопед</p>
+            </article>
+            <article class="doctor-card">
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8365-beige.webp" width="835" height="1391" alt="Портрет врача" loading="lazy"></div>
+              <h3>Ольга Павлова</h3>
+              <p>Стоматолог-терапевт</p>
+            </article>
+            <article class="doctor-card">
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8367-beige.webp" width="791" height="1318" alt="Портрет врача" loading="lazy"></div>
+              <h3>Наталья Белова</h3>
+              <p>Стоматолог-терапевт</p>
+            </article>
+            <article class="doctor-card">
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8369-beige.webp" width="767" height="1279" alt="Портрет врача" loading="lazy"></div>
+              <h3>Юлия Кузнецова</h3>
+              <p>Стоматолог-ортопед</p>
+            </article>
+            <article class="doctor-card">
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8371-beige.webp" width="783" height="1305" alt="Портрет врача" loading="lazy"></div>
+              <h3>Екатерина Лебедева</h3>
+              <p>Стоматолог-терапевт</p>
+            </article>
+            <article class="doctor-card">
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8373-beige.webp" width="820" height="1367" alt="Портрет врача" loading="lazy"></div>
+              <h3>Алексей Иванов</h3>
+              <p>Стоматолог-ортопед</p>
+            </article>
+            <article class="doctor-card">
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8374-beige.webp" width="825" height="1375" alt="Портрет врача" loading="lazy"></div>
+              <h3>Андрей Васильев</h3>
+              <p>Стоматолог-терапевт</p>
+            </article>
+            <article class="doctor-card">
+              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8378-beige.webp" width="826" height="1377" alt="Портрет врача" loading="lazy"></div>
+              <h3>Дмитрий Смирнов</h3>
+              <p>Стоматолог-хирург</p>
             </article>
           </div>
         </div>
@@ -203,29 +243,31 @@
           <p>На консультации врач объяснит, какое обследование нужно в вашем случае, покажет результаты и обсудит варианты лечения. Изображения в слайдере иллюстрируют типы оборудования.</p>
         </details>
       </div>
-      <div class="technology-slider" role="group" aria-label="Примеры оборудования">
-        <div class="technology-slides" id="technology-slides">
-          <article class="technology-slide">
-            <img src="img/technology-scanner.webp" width="960" height="540" alt="Ручной сканер рядом с экраном с трёхмерной моделью зубов" loading="lazy">
-            <div class="technology-caption">
-              <h3>Интраоральный сканер</h3>
-              <p>Создаёт цифровую модель зубов для планирования лечения и изготовления реставраций.</p>
-            </div>
-          </article>
-          <article class="technology-slide">
-            <img src="img/technology-microscope.webp" width="960" height="540" alt="Стоматологический микроскоп на кронштейне над креслом" loading="lazy">
-            <div class="technology-caption">
-              <h3>Стоматологический микроскоп</h3>
-              <p>Увеличивает рабочую область, чтобы врач мог рассмотреть мелкие детали зуба и корневых каналов.</p>
-            </div>
-          </article>
-          <article class="technology-slide">
-            <img src="img/technology-imaging.webp" width="960" height="540" alt="Дентальный томограф с круглой сканирующей рамой" loading="lazy">
-            <div class="technology-caption">
-              <h3>Дентальный 3D-томограф</h3>
-              <p>Даёт объёмное изображение зубов и челюстей, которое врач использует при планировании лечения.</p>
-            </div>
-          </article>
+      <div class="technology-slider carousel" role="group" aria-label="Примеры оборудования">
+        <div class="carousel-viewport">
+          <div class="technology-slides carousel-track" id="technology-slides">
+            <article class="technology-slide">
+              <img src="img/technology-digital-clinic.webp" width="960" height="540" alt="Специалист за монитором с трёхмерной моделью зубов" loading="lazy">
+              <div class="technology-caption">
+                <h3>Цифровое сканирование</h3>
+                <p>Цифровая модель зубов помогает врачу планировать лечение и изготовление реставраций.</p>
+              </div>
+            </article>
+            <article class="technology-slide">
+              <img src="img/technology-microscope-clinic.webp" width="960" height="540" alt="Стоматологический микроскоп Carl Zeiss в кабинете клиники" loading="lazy">
+              <div class="technology-caption">
+                <h3>Стоматологический микроскоп</h3>
+                <p>Увеличивает рабочую область, чтобы врач мог рассмотреть мелкие детали зуба и корневых каналов.</p>
+              </div>
+            </article>
+            <article class="technology-slide">
+              <img src="img/technology-chair-clinic.webp" width="960" height="540" alt="Стоматологическое кресло, блок инструментов и рабочий светильник" loading="lazy">
+              <div class="technology-caption">
+                <h3>Стоматологическая установка</h3>
+                <p>Регулируемое кресло помогает удобно расположиться, а направленный свет и блок инструментов облегчают работу врача.</p>
+              </div>
+            </article>
+          </div>
         </div>
         <div class="technology-arrows" hidden>
           <button class="button carousel-arrow" type="button" aria-label="Предыдущее оборудование" aria-controls="technology-slides" data-slide-step="-1"><span aria-hidden="true">←</span></button>
@@ -273,32 +315,34 @@
           <h2 id="reviews-title">Что говорят наши пациенты</h2>
           <p class="reviews-note">Примеры отзывов для макета</p>
         </div>
-        <div class="reviews-slider">
-          <div class="review-list" id="review-list">
-            <article class="review">
-              <div class="review-portrait"><img src="img/review-1.webp" width="174" height="152" alt="" loading="lazy"></div>
-              <div class="review-copy">
-                <span class="quote-mark" aria-hidden="true">“</span>
-                <blockquote><p>Доверяю Dent Master уже много лет. Всегда внимательный персонал, современное оборудование и отличный результат!</p></blockquote>
-                <p class="review-author">Анна К. <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span></p>
-              </div>
-            </article>
-            <article class="review">
-              <div class="review-portrait"><img src="img/review-2.webp" width="520" height="448" alt="" loading="lazy"></div>
-              <div class="review-copy">
-                <span class="quote-mark" aria-hidden="true">“</span>
-                <blockquote><p>На консультации врач подробно объяснил план лечения и ответил на все мои вопросы.</p></blockquote>
-                <p class="review-author">Алексей М. <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span></p>
-              </div>
-            </article>
-            <article class="review">
-              <div class="review-portrait"><img src="img/review-3.webp" width="520" height="448" alt="" loading="lazy"></div>
-              <div class="review-copy">
-                <span class="quote-mark" aria-hidden="true">“</span>
-                <blockquote><p>Пришла на профессиональную гигиену. Врач рассказывала, что делает, и объяснила, как лучше ухаживать за зубами дома.</p></blockquote>
-                <p class="review-author">Елена С. <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span></p>
-              </div>
-            </article>
+        <div class="reviews-slider carousel">
+          <div class="review-viewport carousel-viewport">
+            <div class="review-list carousel-track" id="review-list">
+              <article class="review">
+                <div class="review-portrait"><img src="img/review-1.webp" width="174" height="152" alt="" loading="lazy"></div>
+                <div class="review-copy">
+                  <span class="quote-mark" aria-hidden="true">“</span>
+                  <blockquote><p>Доверяю Dent Master уже много лет. Всегда внимательный персонал, современное оборудование и отличный результат!</p></blockquote>
+                  <p class="review-author">Анна К. <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span></p>
+                </div>
+              </article>
+              <article class="review">
+                <div class="review-portrait"><img src="img/review-2.webp" width="520" height="448" alt="" loading="lazy"></div>
+                <div class="review-copy">
+                  <span class="quote-mark" aria-hidden="true">“</span>
+                  <blockquote><p>На консультации врач подробно объяснил план лечения и ответил на все мои вопросы.</p></blockquote>
+                  <p class="review-author">Алексей М. <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span></p>
+                </div>
+              </article>
+              <article class="review">
+                <div class="review-portrait"><img src="img/review-3.webp" width="520" height="448" alt="" loading="lazy"></div>
+                <div class="review-copy">
+                  <span class="quote-mark" aria-hidden="true">“</span>
+                  <blockquote><p>Пришла на профессиональную гигиену. Врач рассказывала, что делает, и объяснила, как лучше ухаживать за зубами дома.</p></blockquote>
+                  <p class="review-author">Елена С. <span class="review-stars" role="img" aria-label="5 из 5">★★★★★</span></p>
+                </div>
+              </article>
+            </div>
           </div>
           <div class="review-tools" hidden>
             <button class="reviews-all" type="button" aria-expanded="false" aria-controls="review-list">Все отзывы <span aria-hidden="true">→</span></button>
