@@ -171,16 +171,44 @@ function createCarousel(carousel, label) {
     }
   }).observe(viewport);
 
-  return setExpanded;
+  function showSlide(id) {
+    const index = slides.findIndex(slide => slide.id === id);
+    if (index === -1) return null;
+    activeIndex = index;
+    setExpanded(false);
+    return slides[index];
+  }
+
+  return { setExpanded, showSlide };
 }
 
-createCarousel(document.querySelector('.doctor-slider'), 'Первый портрет в ряду —');
+const doctorCarousel = createCarousel(document.querySelector('.doctor-slider'), 'Первый портрет в ряду —');
+
+function showDoctorFromHash() {
+  const id = location.hash.slice(1);
+  if (!id.startsWith('doctor-')) return;
+  const doctor = doctorCarousel.showSlide(id);
+  if (doctor) {
+    doctor.focus({ preventScroll: true });
+    doctor.scrollIntoView({ block: 'start' });
+  }
+}
+
+window.addEventListener('hashchange', showDoctorFromHash);
+document.querySelector('#nav-doctors').addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (link?.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    showDoctorFromHash();
+  }
+});
+showDoctorFromHash();
 createCarousel(document.querySelector('.technology-slider'), 'Оборудование');
 
 const reviews = document.querySelector('.reviews-slider');
 const reviewTools = reviews.querySelector('.review-tools');
 const reviewToggle = reviews.querySelector('.reviews-all');
-const setReviewsExpanded = createCarousel(reviews, 'Отзыв');
+const { setExpanded: setReviewsExpanded } = createCarousel(reviews, 'Отзыв');
 
 reviewToggle.addEventListener('click', () => {
   const showAll = reviewToggle.getAttribute('aria-expanded') !== 'true';

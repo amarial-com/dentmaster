@@ -6,8 +6,8 @@
   <meta name="description" content="Хирургическая стоматология в DENT MASTER Family Clinic. Консультация стоматолога-хирурга и планирование лечения.">
   <title>Хирургическая стоматология — DENT MASTER Family Clinic</title>
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=cookie-popup-stacked">
+  <script src="js/main.js?v=cookie-popup-copy" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -29,8 +29,30 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Меню</button>
       <nav class="site-nav" id="site-nav" aria-label="Главное меню">
         <a href="index.html#clinic">О клинике</a>
-        <a href="index.html#services">Услуги</a>
-        <a href="index.html#doctors">Врачи</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="nav-services">Услуги</button>
+          <ul class="nav-submenu" id="nav-services" inert>
+            <li><a href="index.html#therapy-title">Терапия и профилактика</a></li>
+            <li><a href="index.html#implant-title">Имплантация</a></li>
+            <li><a href="index.html#braces-title">Ортодонтия</a></li>
+            <li><a href="index.html#smile-title">Эстетическая стоматология</a></li>
+            <li><a href="#appointment" data-book="Профессиональная гигиена">Профессиональная гигиена</a></li>
+            <li><a href="#appointment" data-book="Детская стоматология">Детская стоматология</a></li>
+          </ul>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="nav-doctors">Врачи</button>
+          <ul class="nav-submenu" id="nav-doctors" inert>
+            <li><a href="index.html#doctors">Вся команда</a></li>
+            <li><a href="index.html#doctor-aubakirov">Аубакиров Игорь Искакович</a></li>
+            <li><a href="index.html#doctor-leonova">Леонова Евгения Владимировна</a></li>
+            <li><a href="index.html#doctor-lachinova">Лачинова Аминат Маламугамаевна</a></li>
+            <li><a href="index.html#doctor-dzhamalutdinov">Джамалутдинов Марат Умарович</a></li>
+            <li><a href="index.html#doctor-mamaev">Мамаев Камал Магомедович</a></li>
+            <li><a href="index.html#doctor-ivanova">Иванова Инна Сергеевна</a></li>
+            <li><a href="index.html#doctor-vasenin">Васенин Алексей Викторович</a></li>
+          </ul>
+        </div>
         <a href="index.html#prices">Цены</a>
         <a href="index.html#reviews">Отзывы</a>
         <a href="index.html#location">Контакты</a>

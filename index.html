@@ -6,9 +6,9 @@
   <meta name="description" content="DENT MASTER Family Clinic — семейная стоматология. Услуги, специалисты и запись на приём.">
   <title>DENT MASTER — семейная стоматология</title>
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=carousel-gestures">
-  <script src="js/main.js" defer></script>
-  <script src="js/home.js?v=carousel-gestures" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=cookie-popup-stacked">
+  <script src="js/main.js?v=cookie-popup-copy" defer></script>
+  <script src="js/home.js?v=dropdown-nav" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -53,8 +53,30 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Меню</button>
       <nav class="site-nav" id="site-nav" aria-label="Главное меню">
         <a href="#clinic">О клинике</a>
-        <a href="#services">Услуги</a>
-        <a href="#doctors">Врачи</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="nav-services">Услуги</button>
+          <ul class="nav-submenu" id="nav-services" inert>
+            <li><a href="#therapy-title">Терапия и профилактика</a></li>
+            <li><a href="#implant-title">Имплантация</a></li>
+            <li><a href="#braces-title">Ортодонтия</a></li>
+            <li><a href="#smile-title">Эстетическая стоматология</a></li>
+            <li><a href="#appointment" data-book="Профессиональная гигиена">Профессиональная гигиена</a></li>
+            <li><a href="#appointment" data-book="Детская стоматология">Детская стоматология</a></li>
+          </ul>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="nav-doctors">Врачи</button>
+          <ul class="nav-submenu" id="nav-doctors" inert>
+            <li><a href="#doctors">Вся команда</a></li>
+            <li><a href="#doctor-aubakirov">Аубакиров Игорь Искакович</a></li>
+            <li><a href="#doctor-leonova">Леонова Евгения Владимировна</a></li>
+            <li><a href="#doctor-lachinova">Лачинова Аминат Маламугамаевна</a></li>
+            <li><a href="#doctor-dzhamalutdinov">Джамалутдинов Марат Умарович</a></li>
+            <li><a href="#doctor-mamaev">Мамаев Камал Магомедович</a></li>
+            <li><a href="#doctor-ivanova">Иванова Инна Сергеевна</a></li>
+            <li><a href="#doctor-vasenin">Васенин Алексей Викторович</a></li>
+          </ul>
+        </div>
         <a href="#prices">Цены</a>
         <a href="#reviews">Отзывы</a>
         <a href="#location">Контакты</a>
@@ -70,7 +92,7 @@
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-image">
-        <img src="img/hero-clinic-portrait-ivory.webp" width="1536" height="1024" alt="Врач в светлом стоматологическом кабинете" fetchpriority="high">
+        <img src="img/hero-reception-folder-smile.webp" width="1672" height="941" alt="Портрет женщины в приёмной DENT MASTER" fetchpriority="high">
       </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
@@ -93,7 +115,7 @@
     </ul>
 
     <section class="section wrap about" id="clinic">
-      <img src="img/clinic-reception-wall-logo-bright.webp" width="1264" height="800" alt="Приёмная DENT MASTER с золотым логотипом на деревянной стене" loading="lazy">
+      <img src="pic/photos/IMG_8837.jpeg" width="1457" height="820" alt="Стойка регистрации и зона ожидания Dent Master" loading="lazy">
       <div class="about-copy">
         <p class="eyebrow eyebrow-line">О клинике</p>
         <h2><span lang="en">DENT MASTER FAMILY CLINIC</span> — стоматология нового уровня</h2>
@@ -161,65 +183,75 @@
       <div class="doctor-slider carousel">
         <div class="doctor-viewport carousel-viewport" id="doctor-profiles" tabindex="-1">
           <div class="doctor-grid carousel-track" id="doctor-list">
-            <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8355-beige.webp" width="933" height="1555" alt="Портрет врача" loading="lazy"></div>
-              <h3>Мария Петрова</h3>
-              <p>Стоматолог-терапевт</p>
+            <article class="doctor-card" id="doctor-aubakirov" tabindex="-1">
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8992.jpeg" width="850" height="1850" alt="Портрет врача" loading="lazy"></div>
+              <h3><span class="doctor-surname">Аубакиров</span><br> <span class="doctor-given-name">Игорь Искакович</span></h3>
+              <p>Хирург имплантолог, Главный врач</p>
             </article>
             <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8357-beige.webp" width="755" height="1259" alt="Портрет врача" loading="lazy"></div>
-              <h3>Дарья Орлова</h3>
-              <p>Стоматолог-ортодонт</p>
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8369.jpeg" width="767" height="1279" alt="Портрет администратора" loading="lazy"></div>
+              <h3><span class="doctor-surname">Ермоленко</span><br> <span class="doctor-given-name">Анна Васильевна</span></h3>
+              <p>Администратор</p>
             </article>
             <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8359-beige.webp" width="727" height="1212" alt="Портрет врача" loading="lazy"></div>
-              <h3>Елена Соколова</h3>
-              <p>Стоматолог-ортодонт</p>
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8355.jpeg" width="933" height="1555" alt="Портрет врача" loading="lazy"></div>
+              <h3><span class="doctor-surname">Хикматова</span><br> <span class="doctor-given-name">Светлана Хабибовна</span></h3>
+              <p>Администратор</p>
             </article>
             <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8362-beige.webp" width="926" height="1544" alt="Портрет врача" loading="lazy"></div>
-              <h3>Анна Морозова</h3>
-              <p>Стоматолог-терапевт</p>
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8362.jpeg" width="926" height="1544" alt="Портрет администратора" loading="lazy"></div>
+              <h3><span class="doctor-surname">Коновалова</span><br> <span class="doctor-given-name">Юлия Владимировна</span></h3>
+              <p>Администратор</p>
             </article>
             <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8363-beige-reframed.webp" width="876" height="1460" alt="Портрет врача" loading="lazy"></div>
-              <h3>Ирина Волкова</h3>
-              <p>Стоматолог-ортопед</p>
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8371.jpeg" width="783" height="1305" alt="Портрет администратора" loading="lazy"></div>
+              <h3><span class="doctor-surname">Баженова</span><br> <span class="doctor-given-name">Ольга Олеговна</span></h3>
+              <p>Администратор</p>
             </article>
             <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8365-beige.webp" width="835" height="1391" alt="Портрет врача" loading="lazy"></div>
-              <h3>Ольга Павлова</h3>
-              <p>Стоматолог-терапевт</p>
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8357.jpeg" width="755" height="1259" alt="Портрет ассистента" loading="lazy"></div>
+              <h3><span class="doctor-surname">Сагиндикова</span><br> <span class="doctor-given-name">Дженнет Джумакавовна</span></h3>
+              <p>Ассистент</p>
             </article>
             <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8367-beige.webp" width="791" height="1318" alt="Портрет врача" loading="lazy"></div>
-              <h3>Наталья Белова</h3>
-              <p>Стоматолог-терапевт</p>
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8359.jpeg" width="727" height="1212" alt="Портрет ассистента" loading="lazy"></div>
+              <h3><span class="doctor-surname">Горбачева</span><br> <span class="doctor-given-name">Милена Владимировна</span></h3>
+              <p>Ассистент</p>
+            </article>
+            <article class="doctor-card" id="doctor-leonova" tabindex="-1">
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8363.jpeg" width="876" height="1460" alt="Портрет врача" loading="lazy"></div>
+              <h3><span class="doctor-surname">Леонова</span><br> <span class="doctor-given-name">Евгения Владимировна</span></h3>
+              <p>Терапевт</p>
+            </article>
+            <article class="doctor-card" id="doctor-lachinova" tabindex="-1">
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8365.jpeg" width="835" height="1391" alt="Портрет врача" loading="lazy"></div>
+              <h3><span class="doctor-surname">Лачинова</span><br> <span class="doctor-given-name">Аминат Маламугамаевна</span></h3>
+              <p>Ортодонт</p>
             </article>
             <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8369-beige.webp" width="767" height="1279" alt="Портрет врача" loading="lazy"></div>
-              <h3>Юлия Кузнецова</h3>
-              <p>Стоматолог-ортопед</p>
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8367.jpeg" width="791" height="1318" alt="Портрет ассистента" loading="lazy"></div>
+              <h3><span class="doctor-surname">Аубакирова</span><br> <span class="doctor-given-name">Галина Владимировна</span></h3>
+              <p>Ассистент</p>
             </article>
-            <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8371-beige.webp" width="783" height="1305" alt="Портрет врача" loading="lazy"></div>
-              <h3>Екатерина Лебедева</h3>
-              <p>Стоматолог-терапевт</p>
+            <article class="doctor-card" id="doctor-dzhamalutdinov" tabindex="-1">
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8373.jpeg" width="820" height="1367" alt="Портрет врача" loading="lazy"></div>
+              <h3><span class="doctor-surname">Джамалутдинов</span><br> <span class="doctor-given-name">Марат Умарович</span></h3>
+              <p>Терапевт-Ортопед</p>
             </article>
-            <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8373-beige.webp" width="820" height="1367" alt="Портрет врача" loading="lazy"></div>
-              <h3>Алексей Иванов</h3>
-              <p>Стоматолог-ортопед</p>
+            <article class="doctor-card" id="doctor-mamaev" tabindex="-1">
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8378.jpeg" width="826" height="1377" alt="Портрет врача" loading="lazy"></div>
+              <h3><span class="doctor-surname">Мамаев</span><br> <span class="doctor-given-name">Камал Магомедович</span></h3>
+              <p>Хирург имплантолог-ортопед</p>
             </article>
-            <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8374-beige.webp" width="825" height="1375" alt="Портрет врача" loading="lazy"></div>
-              <h3>Андрей Васильев</h3>
-              <p>Стоматолог-терапевт</p>
+            <article class="doctor-card" id="doctor-ivanova" tabindex="-1">
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8846.jpeg" width="832" height="1476" alt="Портрет врача" loading="lazy"></div>
+              <h3><span class="doctor-surname">Иванова</span><br> <span class="doctor-given-name">Инна Сергеевна</span></h3>
+              <p>Гигиенист, детский стоматолог</p>
             </article>
-            <article class="doctor-card">
-              <div class="doctor-portrait"><img src="pic/doctors/v1/IMG_8378-beige.webp" width="826" height="1377" alt="Портрет врача" loading="lazy"></div>
-              <h3>Дмитрий Смирнов</h3>
-              <p>Стоматолог-хирург</p>
+            <article class="doctor-card" id="doctor-vasenin" tabindex="-1">
+              <div class="doctor-portrait"><img src="pic/doctors/v2/IMG_8844.jpeg" width="941" height="1672" alt="Портрет врача" loading="lazy"></div>
+              <h3><span class="doctor-surname">Васенин</span><br> <span class="doctor-given-name">Алексей Викторович</span></h3>
+              <p>Терапевт-ортопед</p>
             </article>
           </div>
         </div>
@@ -247,21 +279,21 @@
         <div class="carousel-viewport">
           <div class="technology-slides carousel-track" id="technology-slides">
             <article class="technology-slide">
-              <img src="img/technology-digital-clinic.webp" width="960" height="540" alt="Специалист за монитором с трёхмерной моделью зубов" loading="lazy">
+              <img src="img/technology-digital-workstation.webp" width="960" height="540" alt="Монитор с трёхмерной моделью зубов" loading="lazy">
               <div class="technology-caption">
                 <h3>Цифровое сканирование</h3>
                 <p>Цифровая модель зубов помогает врачу планировать лечение и изготовление реставраций.</p>
               </div>
             </article>
             <article class="technology-slide">
-              <img src="img/technology-microscope-clinic.webp" width="960" height="540" alt="Стоматологический микроскоп Carl Zeiss в кабинете клиники" loading="lazy">
+              <img src="img/technology-zeiss-microscope.webp" width="960" height="540" alt="Стоматологический микроскоп Carl Zeiss в кабинете клиники" loading="lazy">
               <div class="technology-caption">
                 <h3>Стоматологический микроскоп</h3>
                 <p>Увеличивает рабочую область, чтобы врач мог рассмотреть мелкие детали зуба и корневых каналов.</p>
               </div>
             </article>
             <article class="technology-slide">
-              <img src="img/technology-chair-clinic.webp" width="960" height="540" alt="Стоматологическое кресло, блок инструментов и рабочий светильник" loading="lazy">
+              <img src="img/technology-dental-unit.webp" width="960" height="540" alt="Стоматологическое кресло, блок инструментов и рабочий светильник" loading="lazy">
               <div class="technology-caption">
                 <h3>Стоматологическая установка</h3>
                 <p>Регулируемое кресло помогает удобно расположиться, а направленный свет и блок инструментов облегчают работу врача.</p>
