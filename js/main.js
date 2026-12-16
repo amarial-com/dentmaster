@@ -75,8 +75,41 @@ const bookingDialog = document.querySelector('#booking-dialog');
 const bookingService = bookingDialog.querySelector('.booking-service');
 const bookingForm = bookingDialog.querySelector('.booking-form');
 const bookingStatus = bookingDialog.querySelector('.booking-status');
+const bookingTitle = bookingDialog.querySelector('#booking-title');
+const initialBookingTitle = bookingTitle.textContent;
 const nameField = bookingForm.elements.namedItem('name');
 const phoneField = bookingForm.elements.namedItem('phone');
+
+// Skip separators when deleting a digit in the middle of a formatted number.
+phoneField.addEventListener('beforeinput', (event) => {
+  const { value, selectionStart: start, selectionEnd: end } = phoneField;
+  if (start !== end || !value.startsWith('+7')) return;
+  if (event.inputType === 'deleteContentBackward' && start > 4) {
+    const digit = value.slice(0, start).search(/\d\D*$/);
+    if (digit >= 4) phoneField.setSelectionRange(digit, start);
+  } else if (event.inputType === 'deleteContentForward') {
+    const digit = value.slice(Math.max(start, 4)).search(/\d/);
+    if (digit >= 0) phoneField.setSelectionRange(Math.max(start, 4), Math.max(start, 4) + digit + 1);
+  }
+});
+
+phoneField.addEventListener('input', () => {
+  const { value, selectionStart } = phoneField;
+  const digits = value.replace(/\D/g, '');
+  const prefix = /^[78]/.test(digits) && (digits.length !== 10 || value.startsWith('+7') || value.startsWith('+8'));
+  const number = digits.slice(Number(prefix)).slice(0, 10);
+  const mask = '+7 (000) 000-00-00';
+  const count = value.slice(0, selectionStart).replace(/\D/g, '').length - Number(prefix);
+  let formatted = prefix && !number && value.length <= 2 ? '+7' : '';
+  let cursor = 4;
+  for (const [index, digit] of Array.from(number).entries()) {
+    const position = mask.indexOf('0', formatted.length);
+    formatted += mask.slice(formatted.length, position) + digit;
+    if (index < count) cursor = formatted.length;
+  }
+  phoneField.value = formatted;
+  phoneField.setSelectionRange(cursor, cursor);
+});
 let bookingReturnTarget = null;
 
 for (const link of document.querySelectorAll('[data-book]')) {
@@ -114,22 +147,25 @@ bookingForm.addEventListener('submit', (event) => {
     return;
   }
 
-  const digits = phoneField.value.replace(/\D/g, '');
-  const phoneCharacters = /^\+?[0-9\s().-]+$/;
-
-  if (!phoneCharacters.test(phoneField.value.trim()) || digits.length < 10 || digits.length > 15) {
-    phoneField.setCustomValidity('Проверьте номер телефона. В нём должно быть от 10 до 15 цифр.');
+  if (!/^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/.test(phoneField.value)) {
+    phoneField.setCustomValidity('Введите 10 цифр номера после +7.');
     phoneField.reportValidity();
     return;
   }
 
   bookingForm.reset();
-  bookingStatus.textContent = 'Форма заполнена верно. Это демонстрационная запись.';
+  bookingForm.hidden = true;
+  bookingService.hidden = true;
+  bookingTitle.textContent = 'Спасибо за заявку!';
+  bookingStatus.textContent = 'Мы скоро свяжемся с вами, чтобы согласовать время приёма.';
+  bookingDialog.querySelector('.dialog-close').focus();
 });
 
 bookingDialog.addEventListener('close', () => {
   bookingReturnTarget?.focus({ preventScroll: true });
   bookingReturnTarget = null;
+  bookingForm.hidden = false;
+  bookingTitle.textContent = initialBookingTitle;
   bookingForm.reset();
   nameField.setCustomValidity('');
   phoneField.setCustomValidity('');
@@ -181,3 +217,17 @@ function initCookiePopup() {
 }
 
 initCookiePopup();
+
+// OpenStreetMap can retain a 400 × 300 canvas if initialized while hidden.
+document.querySelectorAll('.map-slot').forEach((slot) => {
+  const template = slot.querySelector('template');
+  function showMap() {
+    if (document.hidden || !slot.offsetWidth || !slot.offsetHeight) return;
+    observer.disconnect();
+    document.removeEventListener('visibilitychange', showMap);
+    template.replaceWith(template.content);
+  }
+  const observer = new ResizeObserver(showMap);
+  observer.observe(slot);
+  document.addEventListener('visibilitychange', showMap);
+});

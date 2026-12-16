@@ -7,7 +7,7 @@
   <title>Хирургическая стоматология — DENT MASTER Family Clinic</title>
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="stylesheet" href="css/style.css?v=cookie-popup-stacked">
-  <script src="js/main.js?v=cookie-popup-copy" defer></script>
+  <script src="js/main.js?v=booking-thanks" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -43,23 +43,23 @@
         <div class="nav-dropdown">
           <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="nav-doctors">Врачи</button>
           <ul class="nav-submenu" id="nav-doctors" inert>
-            <li><a href="index.html#doctors">Вся команда</a></li>
-            <li><a href="index.html#doctor-aubakirov">Аубакиров Игорь Искакович</a></li>
-            <li><a href="index.html#doctor-leonova">Леонова Евгения Владимировна</a></li>
-            <li><a href="index.html#doctor-lachinova">Лачинова Аминат Маламугамаевна</a></li>
-            <li><a href="index.html#doctor-dzhamalutdinov">Джамалутдинов Марат Умарович</a></li>
-            <li><a href="index.html#doctor-mamaev">Мамаев Камал Магомедович</a></li>
-            <li><a href="index.html#doctor-ivanova">Иванова Инна Сергеевна</a></li>
-            <li><a href="index.html#doctor-vasenin">Васенин Алексей Викторович</a></li>
+            <li><a href="doctors.html">Вся команда</a></li>
+            <li><a href="doctors.html#doctor-aubakirov">Аубакиров Игорь Искакович</a></li>
+            <li><a href="doctors.html#doctor-leonova">Леонова Евгения Владимировна</a></li>
+            <li><a href="doctors.html#doctor-lachinova">Лачинова Аминат Маламугамаевна</a></li>
+            <li><a href="doctors.html#doctor-dzhamalutdinov">Джамалутдинов Марат Умарович</a></li>
+            <li><a href="doctors.html#doctor-mamaev">Мамаев Камал Магомедович</a></li>
+            <li><a href="doctors.html#doctor-ivanova">Иванова Инна Сергеевна</a></li>
+            <li><a href="doctors.html#doctor-vasenin">Васенин Алексей Викторович</a></li>
           </ul>
         </div>
-        <a href="index.html#prices">Цены</a>
+        <a href="prices.html">Цены</a>
         <a href="index.html#reviews">Отзывы</a>
-        <a href="index.html#location">Контакты</a>
+        <a href="contacts.html">Контакты</a>
       </nav>
       <div class="header-contacts">
-        <a href="index.html#location"><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Москва, ул. Примерная, 1</a>
-        <a href="index.html#location"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg>+7 (495) 123-45-67</a>
+        <a href="contacts.html"><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Сургут, ул. Игоря Киртбая, 13</a>
+        <a href="tel:+73462779298"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg>+7 (346) 277-92-98</a>
       </div>
       <a class="button button-small header-book" href="#appointment" data-book>Записаться</a>
     </div>
@@ -125,7 +125,10 @@
       <div class="wrap appointment-inner">
         <h2 id="appointment-title">Запишитесь на<br> приём прямо сейчас</h2>
         <p>Оставьте заявку, и мы подберём удобное время для визита в клинику</p>
-        <a class="button button-arrow" href="#contacts" data-book>Записаться на приём <span aria-hidden="true">→</span></a>
+        <div class="appointment-actions">
+          <a class="button appointment-call" href="tel:+73462779298" aria-label="Позвонить в клинику по номеру +7 (346) 277-92-98"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg></a>
+          <a class="button button-arrow" href="#contacts" data-book>Записаться на приём <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   </main>
@@ -137,22 +140,24 @@
         <nav class="footer-nav" id="footer-navigation" aria-label="Навигация в подвале">
           <a href="index.html#clinic">О клинике</a>
           <a href="index.html#services">Услуги</a>
-          <a href="index.html#doctors">Врачи</a>
-          <a href="index.html#prices">Цены</a>
+          <a href="doctors.html">Врачи</a>
+          <a href="prices.html">Цены</a>
           <a href="index.html#reviews">Отзывы</a>
-          <a href="index.html#location">Контакты</a>
+          <a href="contacts.html">Контакты</a>
         </nav>
         <div class="footer-contacts">
-          <p class="footer-phone">+7 (495) 123-45-67</p>
-          <span class="footer-social" role="img" aria-label="Telegram"><svg class="icon" aria-hidden="true"><use href="#telegram"></use></svg></span>
-          <span class="footer-social" role="img" aria-label="ВКонтакте">VK</span>
+          <a class="footer-phone" href="tel:+73462779298">+7 (346) 277-92-98</a>
+          <a class="footer-social" href="https://t.me/dentmaster_surgut" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon" aria-hidden="true"><use href="#telegram"></use></svg></a>
+          <a class="footer-social" href="https://www.instagram.com/dent_master_surgut/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a class="footer-social" href="https://vk.ru/dantist_surgut" target="_blank" rel="noopener" aria-label="ВКонтакте">VK</a>
         </div>
       </div>
       <div class="footer-bottom">
+        <p>© 2015-2027 DENT MASTER FAMILY CLINIC. Все права защищены.</p>
         <div class="footer-details">
-          <p>© 2026 DENT MASTER FAMILY CLINIC. Все права защищены.</p>
-          <p>Москва, ул. Примерная, 1</p>
-          <p>Пн–Вс 09:00–21:00</p>
+          <p>Сургут, ул. Игоря Киртбая, 13</p>
+          <a href="mailto:dentmaster2015@mail.ru">dentmaster2015@mail.ru</a>
+          <p>Пн–Вс 09:00–20:00</p>
         </div>
         <div class="footer-utilities">
           <span>Политика конфиденциальности</span>
@@ -168,11 +173,10 @@
       <form method="dialog"><button class="dialog-close" type="submit" aria-label="Закрыть">×</button></form>
     </div>
     <p class="booking-service" hidden></p>
-    <p>Демонстрационная форма. Введите тестовые данные.</p>
     <form class="booking-form">
       <label>Имя<input name="name" type="text" autocomplete="given-name" maxlength="80" required></label>
-      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (495) 123-45-67" required></label>
-      <button class="button" type="submit">Проверить форму</button>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (000) 000-00-00" required></label>
+      <button class="button" type="submit">Отправить</button>
     </form>
     <p class="booking-status" role="status"></p>
   </dialog>

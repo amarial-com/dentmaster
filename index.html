@@ -6,8 +6,8 @@
   <meta name="description" content="DENT MASTER Family Clinic — семейная стоматология. Услуги, специалисты и запись на приём.">
   <title>DENT MASTER — семейная стоматология</title>
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=cookie-popup-stacked">
-  <script src="js/main.js?v=cookie-popup-copy" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=map-size">
+  <script src="js/main.js?v=booking-thanks" defer></script>
   <script src="js/home.js?v=dropdown-nav" defer></script>
 </head>
 <body id="top">
@@ -67,23 +67,23 @@
         <div class="nav-dropdown">
           <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="nav-doctors">Врачи</button>
           <ul class="nav-submenu" id="nav-doctors" inert>
-            <li><a href="#doctors">Вся команда</a></li>
-            <li><a href="#doctor-aubakirov">Аубакиров Игорь Искакович</a></li>
-            <li><a href="#doctor-leonova">Леонова Евгения Владимировна</a></li>
-            <li><a href="#doctor-lachinova">Лачинова Аминат Маламугамаевна</a></li>
-            <li><a href="#doctor-dzhamalutdinov">Джамалутдинов Марат Умарович</a></li>
-            <li><a href="#doctor-mamaev">Мамаев Камал Магомедович</a></li>
-            <li><a href="#doctor-ivanova">Иванова Инна Сергеевна</a></li>
-            <li><a href="#doctor-vasenin">Васенин Алексей Викторович</a></li>
+            <li><a href="doctors.html">Вся команда</a></li>
+            <li><a href="doctors.html#doctor-aubakirov">Аубакиров Игорь Искакович</a></li>
+            <li><a href="doctors.html#doctor-leonova">Леонова Евгения Владимировна</a></li>
+            <li><a href="doctors.html#doctor-lachinova">Лачинова Аминат Маламугамаевна</a></li>
+            <li><a href="doctors.html#doctor-dzhamalutdinov">Джамалутдинов Марат Умарович</a></li>
+            <li><a href="doctors.html#doctor-mamaev">Мамаев Камал Магомедович</a></li>
+            <li><a href="doctors.html#doctor-ivanova">Иванова Инна Сергеевна</a></li>
+            <li><a href="doctors.html#doctor-vasenin">Васенин Алексей Викторович</a></li>
           </ul>
         </div>
-        <a href="#prices">Цены</a>
+        <a href="prices.html">Цены</a>
         <a href="#reviews">Отзывы</a>
-        <a href="#location">Контакты</a>
+        <a href="contacts.html">Контакты</a>
       </nav>
       <div class="header-contacts">
-        <a href="#location"><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Москва, ул. Примерная, 1</a>
-        <a href="#location"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg>+7 (495) 123-45-67</a>
+        <a href="contacts.html"><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Сургут, ул. Игоря Киртбая, 13</a>
+        <a href="tel:+73462779298"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg>+7 (346) 277-92-98</a>
       </div>
       <a class="button button-small header-book" href="#appointment" data-book>Записаться</a>
     </div>
@@ -91,9 +91,10 @@
 
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-image">
-        <img src="img/hero-reception-folder-smile.webp" width="1672" height="941" alt="Портрет женщины в приёмной DENT MASTER" fetchpriority="high">
-      </div>
+      <picture class="hero-image">
+        <source media="(min-width: 64rem)" srcset="img/hero-clinic-wide.webp" width="2560" height="1024">
+        <img src="img/hero-clinic-portrait-retouched.webp" width="1536" height="1024" alt="Портрет врача в клинике DENT MASTER" fetchpriority="high">
+      </picture>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Стоматологическая клиника</p>
@@ -101,7 +102,7 @@
           <p class="hero-description">Современная стоматология для всей семьи с заботой о вашем здоровье и улыбке</p>
           <div class="hero-actions">
             <a class="button button-arrow" href="#appointment" data-book>Записаться на приём <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#clinic">Узнать больше</a>
+            <a class="text-link" href="tel:+73462779298"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg>Позвонить</a>
           </div>
         </div>
       </div>
@@ -115,7 +116,7 @@
     </ul>
 
     <section class="section wrap about" id="clinic">
-      <img src="pic/photos/IMG_8837.jpeg" width="1457" height="820" alt="Стойка регистрации и зона ожидания Dent Master" loading="lazy">
+      <img src="pic/photos/e8039fe2-3b8a-4708-8a55-dcf59c259011.jpg" width="1280" height="720" alt="Клиника DENT MASTER" loading="lazy">
       <div class="about-copy">
         <p class="eyebrow eyebrow-line">О клинике</p>
         <h2><span lang="en">DENT MASTER FAMILY CLINIC</span> — стоматология нового уровня</h2>
@@ -178,7 +179,7 @@
         <p class="eyebrow eyebrow-line">Врачи</p>
         <h2>Команда<br> профессионалов</h2>
         <p>Наши врачи — эксперты с многолетним опытом, которые постоянно повышают квалификацию и применяют передовые методики лечения.</p>
-        <a class="button button-arrow" href="#doctor-profiles">Познакомиться с врачами <span aria-hidden="true">→</span></a>
+        <a class="button button-arrow" href="doctors.html">Познакомиться с врачами <span aria-hidden="true">→</span></a>
       </div>
       <div class="doctor-slider carousel">
         <div class="doctor-viewport carousel-viewport" id="doctor-profiles" tabindex="-1">
@@ -279,24 +280,30 @@
         <div class="carousel-viewport">
           <div class="technology-slides carousel-track" id="technology-slides">
             <article class="technology-slide">
-              <img src="img/technology-digital-workstation.webp" width="960" height="540" alt="Монитор с трёхмерной моделью зубов" loading="lazy">
+              <div class="technology-photo">
+                <img src="img/technology-scanner.jpeg" width="720" height="868" alt="Цифровой сканер с трёхмерной моделью зубов на экране" loading="lazy">
+              </div>
               <div class="technology-caption">
-                <h3>Цифровое сканирование</h3>
+                <h3>Цифровое планирование лечения зубов</h3>
                 <p>Цифровая модель зубов помогает врачу планировать лечение и изготовление реставраций.</p>
               </div>
             </article>
             <article class="technology-slide">
-              <img src="img/technology-zeiss-microscope.webp" width="960" height="540" alt="Стоматологический микроскоп Carl Zeiss в кабинете клиники" loading="lazy">
+              <div class="technology-photo technology-photo--microscope">
+                <img src="img/technology-microscope.jpeg" width="736" height="724" alt="Стоматологический микроскоп на поворотном кронштейне" loading="lazy">
+              </div>
               <div class="technology-caption">
-                <h3>Стоматологический микроскоп</h3>
-                <p>Увеличивает рабочую область, чтобы врач мог рассмотреть мелкие детали зуба и корневых каналов.</p>
+                <h3>Дентальный микроскоп Zeiss</h3>
+                <p>Одним из важнейших инструментов в нашем арсенале является стоматологический микроскоп Zeiss. Он позволяет нашим врачам проводить диагностику и лечение с максимальной точностью. Благодаря увеличению изображения и высокой четкости, мы можем выявлять самые мелкие детали, что значительно повышает качество стоматологической помощи и минимизирует риск ошибок.</p>
               </div>
             </article>
             <article class="technology-slide">
-              <img src="img/technology-dental-unit.webp" width="960" height="540" alt="Стоматологическое кресло, блок инструментов и рабочий светильник" loading="lazy">
+              <div class="technology-photo technology-photo--airflow">
+                <img src="img/technology-airflow.jpeg" width="736" height="1308" alt="Аппарат AIRFLOW с двумя наконечниками" loading="lazy">
+              </div>
               <div class="technology-caption">
-                <h3>Стоматологическая установка</h3>
-                <p>Регулируемое кресло помогает удобно расположиться, а направленный свет и блок инструментов облегчают работу врача.</p>
+                <h3>Аппарат для гигиены полости рта AirFlow</h3>
+                <p>Аппарат AIRFLOW Prophylaxis Master — революция в гигиене полости рта. Швейцарская компания EMS разработала инновационный инструмент, который позволяет проводить профессиональную чистку зубов на новом уровне. Технология позволяет провести глубокую очистку от зубного налета и камня, удалить пигментацию и поверхностные пятна, сделать профилактику пародонтита и других заболеваний полости рта.</p>
               </div>
             </article>
           </div>
@@ -404,7 +411,7 @@
         <section class="faq-panel" id="faq-price" aria-labelledby="faq-price-title">
           <div class="faq-response">
             <h3 id="faq-price-title">Сколько стоит консультация?</h3>
-            <p>Стоимость первичной консультации указана в разделе <a href="#prices">«Цены»</a>. При записи можно уточнить стоимость приёма у выбранного врача и что в неё входит.</p>
+            <p>Стоимость первичной консультации указана в разделе <a href="prices.html">«Цены»</a>. При записи можно уточнить стоимость приёма у выбранного врача и что в неё входит.</p>
           </div>
         </section>
         <section class="faq-panel" id="faq-records" aria-labelledby="faq-records-title">
@@ -434,23 +441,49 @@
           <p class="eyebrow eyebrow-line">Контакты</p>
           <h2 id="location-title">Как добраться</h2>
           <dl class="location-contacts">
-            <div><dt>Адрес</dt><dd>Москва, ул. Примерная, 1</dd></div>
-            <div><dt>Координаты метки</dt><dd>55.7539, 37.6204</dd></div>
-            <div><dt>Телефон</dt><dd>+7 (495) 123-45-67</dd></div>
-            <div><dt>E-mail</dt><dd>info@dentmaster.example</dd></div>
+            <div><dt>Адрес</dt><dd>Сургут, ул. Игоря Киртбая, 13</dd></div>
+            <div><dt>Координаты</dt><dd>61.270274, 73.360056</dd></div>
+            <div><dt>Режим работы</dt><dd>Пн–Вс 09:00–20:00</dd></div>
+            <div><dt>Телефон</dt><dd><a href="tel:+73462779298">+7 (346) 277-92-98</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:dentmaster2015@mail.ru">dentmaster2015@mail.ru</a></dd></div>
           </dl>
-          <p class="location-note">Контакты и метка на карте приведены для макета.</p>
-          <a class="button button-arrow" href="https://yandex.ru/maps/?ll=37.6204%2C55.7539&amp;z=15&amp;pt=37.6204%2C55.7539%2Cpm2rdm" target="_blank" rel="noopener">Открыть в Яндекс Картах <span aria-hidden="true">→</span></a>
+          <a class="button button-arrow" href="https://yandex.ru/maps/?ll=73.360056%2C61.270274&amp;z=17&amp;pt=73.360056%2C61.270274%2Cpm2rdm" target="_blank" rel="noopener">Открыть в Яндекс Картах <span aria-hidden="true">→</span></a>
         </div>
-        <iframe class="location-map" src="https://www.openstreetmap.org/export/embed.html?bbox=37.6038%2C55.7472%2C37.6370%2C55.7606&amp;layer=mapnik&amp;marker=55.7539%2C37.6204" title="OpenStreetMap — демонстрационная метка в Москве" loading="lazy" allowfullscreen></iframe>
+        <div class="map-slot">
+          <template><iframe class="location-map" src="https://www.openstreetmap.org/export/embed.html?bbox=73.355056%2C61.268774%2C73.365056%2C61.271774&amp;layer=mapnik&amp;marker=61.270274%2C73.360056" title="Расположение клиники на карте Сургута" allowfullscreen></iframe></template>
+          <noscript><iframe class="location-map" src="https://www.openstreetmap.org/export/embed.html?bbox=73.355056%2C61.268774%2C73.365056%2C61.271774&amp;layer=mapnik&amp;marker=61.270274%2C73.360056" title="Расположение клиники на карте Сургута" allowfullscreen></iframe></noscript>
+        </div>
       </div>
+      <nav class="wrap clinic-profiles" aria-label="Клиника на картах и сайтах отзывов">
+        <a href="https://yandex.ru/maps/org/dent_master/1880062186/reviews/" target="_blank" rel="noopener">
+          <span class="profile-score" aria-label="Оценка 5 из 5">5</span>
+          <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path fill="#ff4321" fill-rule="evenodd" d="M11 26C10 21 1 17 1 10a10 10 0 1 1 20 0c0 7-9 11-10 16Zm0-12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>
+          Яндекс Карты
+        </a>
+        <a href="https://2gis.ru/surgut/search/Dent%20Master%20Киртбая%2013" target="_blank" rel="noopener" aria-label="Найти DENT MASTER на Киртбая, 13 в 2ГИС, оценка 4,7 из 5">
+          <span class="profile-score" aria-hidden="true">4,7</span>
+          <svg width="27" height="27" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#269900"/><path fill="white" d="M12 26v-5a8 8 0 1 1 4 0v5Z"/></svg>
+          <span class="gis-name">2ГИС</span>
+        </a>
+        <a href="https://www.google.com/maps?cid=3248504236640787234" target="_blank" rel="noopener" aria-label="Google Карты, оценка 4,7 из 5">
+          <span class="profile-score">4,7</span>
+          <span class="google-name">G<span>o</span><span>o</span>g<span>l</span><span>e</span></span>
+        </a>
+        <a href="https://prodoctorov.ru/surgut/lpu/31117-dent-master/otzivi/" target="_blank" rel="noopener" aria-label="ПроДокторов, оценка 3,8 из 5">
+          <span class="profile-score">3,8</span>
+          <span class="pro-name"><span>Про</span>Докторов</span>
+        </a>
+      </nav>
     </section>
 
     <section class="appointment" id="appointment" aria-labelledby="appointment-title">
       <div class="wrap appointment-inner">
         <h2 id="appointment-title">Запишитесь на<br> приём прямо сейчас</h2>
         <p>Оставьте заявку, и мы подберём удобное время для визита в клинику</p>
-        <a class="button button-arrow" href="#contacts" data-book>Записаться на приём <span aria-hidden="true">→</span></a>
+        <div class="appointment-actions">
+          <a class="button appointment-call" href="tel:+73462779298" aria-label="Позвонить в клинику по номеру +7 (346) 277-92-98"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg></a>
+          <a class="button button-arrow" href="#contacts" data-book>Записаться на приём <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   </main>
@@ -462,22 +495,24 @@
         <nav class="footer-nav" id="footer-navigation" aria-label="Навигация в подвале">
           <a href="#clinic">О клинике</a>
           <a href="#services">Услуги</a>
-          <a href="#doctors">Врачи</a>
-          <a href="#prices">Цены</a>
+          <a href="doctors.html">Врачи</a>
+          <a href="prices.html">Цены</a>
           <a href="#reviews">Отзывы</a>
-          <a href="#location">Контакты</a>
+          <a href="contacts.html">Контакты</a>
         </nav>
         <div class="footer-contacts">
-          <p class="footer-phone">+7 (495) 123-45-67</p>
-          <span class="footer-social" role="img" aria-label="Telegram"><svg class="icon" aria-hidden="true"><use href="#telegram"></use></svg></span>
-          <span class="footer-social" role="img" aria-label="ВКонтакте">VK</span>
+          <a class="footer-phone" href="tel:+73462779298">+7 (346) 277-92-98</a>
+          <a class="footer-social" href="https://t.me/dentmaster_surgut" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon" aria-hidden="true"><use href="#telegram"></use></svg></a>
+          <a class="footer-social" href="https://www.instagram.com/dent_master_surgut/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a class="footer-social" href="https://vk.ru/dantist_surgut" target="_blank" rel="noopener" aria-label="ВКонтакте">VK</a>
         </div>
       </div>
       <div class="footer-bottom">
+        <p>© 2015-2027 DENT MASTER FAMILY CLINIC. Все права защищены.</p>
         <div class="footer-details">
-          <p>© 2026 DENT MASTER FAMILY CLINIC. Все права защищены.</p>
-          <p>Москва, ул. Примерная, 1</p>
-          <p>Пн–Вс 09:00–21:00</p>
+          <p>Сургут, ул. Игоря Киртбая, 13</p>
+          <a href="mailto:dentmaster2015@mail.ru">dentmaster2015@mail.ru</a>
+          <p>Пн–Вс 09:00–20:00</p>
         </div>
         <div class="footer-utilities">
           <span>Политика конфиденциальности</span>
@@ -493,11 +528,10 @@
       <form method="dialog"><button class="dialog-close" type="submit" aria-label="Закрыть">×</button></form>
     </div>
     <p class="booking-service" hidden></p>
-    <p>Демонстрационная форма. Введите тестовые данные.</p>
     <form class="booking-form">
       <label>Имя<input name="name" type="text" autocomplete="given-name" maxlength="80" required></label>
-      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (495) 123-45-67" required></label>
-      <button class="button" type="submit">Проверить форму</button>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (000) 000-00-00" required></label>
+      <button class="button" type="submit">Отправить</button>
     </form>
     <p class="booking-status" role="status"></p>
   </dialog>
