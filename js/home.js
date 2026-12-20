@@ -186,22 +186,22 @@ const doctorCarousel = createCarousel(document.querySelector('.doctor-slider'), 
 
 function showDoctorFromHash() {
   const id = location.hash.slice(1);
-  if (!id.startsWith('doctor-')) return;
+  if (!id.startsWith('doctor-')) return false;
   const doctor = doctorCarousel.showSlide(id);
-  if (doctor) {
-    doctor.focus({ preventScroll: true });
-    doctor.scrollIntoView({ block: 'start' });
-  }
+  if (!doctor) return false;
+  doctor.focus({ preventScroll: true });
+  doctor.scrollIntoView({ block: 'start' });
+  return true;
 }
 
 window.addEventListener('hashchange', showDoctorFromHash);
-document.querySelector('#nav-doctors').addEventListener('click', (event) => {
-  const link = event.target.closest('a');
-  if (link?.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    event.preventDefault();
-    showDoctorFromHash();
-  }
-});
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('.nav-submenu a');
+  if (!link || link.href !== location.href || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+  if (showDoctorFromHash()) event.preventDefault();
+}, { capture: true });
 showDoctorFromHash();
 createCarousel(document.querySelector('.technology-slider'), 'Оборудование');
 

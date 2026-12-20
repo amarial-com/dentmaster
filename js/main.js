@@ -11,16 +11,16 @@ function updateHeaderHeight() {
 window.addEventListener('scroll', updateHeaderHeight, { passive: true });
 updateHeaderHeight();
 
-const dropdowns = [...navigation.querySelectorAll('.nav-dropdown-toggle')];
 let openDropdown = null;
 
 function setDropdown(button) {
-  for (const toggle of dropdowns) {
-    const open = toggle === button;
+  for (const toggle of navigation.querySelectorAll('.nav-dropdown-toggle')) {
+    const submenu = document.getElementById(toggle.getAttribute('aria-controls'));
+    const open = toggle === button && Boolean(submenu && navigation.contains(submenu));
     toggle.setAttribute('aria-expanded', String(open));
-    document.getElementById(toggle.getAttribute('aria-controls')).inert = !open;
+    if (submenu && navigation.contains(submenu)) submenu.inert = !open;
   }
-  openDropdown = button;
+  openDropdown = button?.getAttribute('aria-expanded') === 'true' ? button : null;
 }
 
 function setMenuOpen(open) {
@@ -41,11 +41,13 @@ menuButton.addEventListener('click', () => {
   setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
 });
 
-for (const toggle of dropdowns) {
-  toggle.addEventListener('click', () => setDropdown(openDropdown === toggle ? null : toggle));
-}
-
 navigation.addEventListener('click', (event) => {
+  const toggle = event.target.closest('.nav-dropdown-toggle');
+  if (toggle) {
+    setDropdown(openDropdown === toggle ? null : toggle);
+    return;
+  }
+
   if (!event.target.closest('a') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const returnTarget = compactHeader.matches ? menuButton : openDropdown;
   if (!event.defaultPrevented) returnTarget?.focus({ preventScroll: true });
