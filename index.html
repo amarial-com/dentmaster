@@ -6,9 +6,9 @@
   <meta name="description" content="DENT MASTER Family Clinic — семейная стоматология. Услуги, специалисты и запись на приём.">
   <title>DENT MASTER — семейная стоматология</title>
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=map-size">
+  <link rel="stylesheet" href="css/style.css?v=service-slider">
   <script src="js/main.js?v=universal-nav" defer></script>
-  <script src="js/home.js?v=universal-nav" defer></script>
+  <script src="js/home.js?v=optional-blocks" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -59,7 +59,7 @@
             <li><a href="#therapy-title">Терапия и профилактика</a></li>
             <li><a href="#implant-title">Имплантация</a></li>
             <li><a href="#braces-title">Ортодонтия</a></li>
-            <li><a href="#smile-title">Эстетическая стоматология</a></li>
+            <li><a href="#appointment" data-book="Эстетическая стоматология">Эстетическая стоматология</a></li>
             <li><a href="#appointment" data-book="Профессиональная гигиена">Профессиональная гигиена</a></li>
             <li><a href="#appointment" data-book="Детская стоматология">Детская стоматология</a></li>
           </ul>
@@ -136,40 +136,72 @@
           <p class="eyebrow eyebrow-line">Услуги</p>
           <h2>Всё для здоровья вашей улыбки</h2>
         </div>
-        <span id="service-book-label" hidden>Записаться на приём</span>
-        <div class="service-grid">
-          <article class="service-card">
-            <img src="img/therapy.webp" width="180" height="108" alt="" loading="lazy">
-            <div class="service-copy">
-              <h3 id="therapy-title">Терапия и профилактика</h3>
-              <p>Осмотр, профессиональная гигиена и лечение зубов.</p>
-              <a class="button service-button" href="#appointment" data-book="service" aria-labelledby="service-book-label therapy-title"><span aria-hidden="true">→</span></a>
+        <div class="service-slider carousel" role="group" aria-label="Направления стоматологии">
+          <div class="carousel-viewport">
+            <div class="service-grid carousel-track" id="service-list">
+              <article class="service-card" tabindex="-1">
+                <img src="img/services/therapy-prevention.webp" width="960" height="540" alt="" loading="lazy">
+                <div class="service-copy">
+                  <h3 id="therapy-title">Терапия и профилактика</h3>
+                  <p>Осмотр, профессиональная гигиена и лечение зубов.</p>
+                  <span class="button service-button" aria-hidden="true">→</span>
+                </div>
+              </article>
+              <article class="service-card" tabindex="-1">
+                <img src="img/services/prosthodontics.webp" width="960" height="540" alt="" loading="lazy">
+                <div class="service-copy">
+                  <h3 id="prosthodontics-title">Ортопедическая стоматология</h3>
+                  <p>Восстановление зубов с помощью коронок, мостов и протезов.</p>
+                  <span class="button service-button" aria-hidden="true">→</span>
+                </div>
+              </article>
+              <article class="service-card" tabindex="-1">
+                <img src="img/technology-microscope.webp" width="960" height="540" alt="" loading="lazy">
+                <div class="service-copy">
+                  <h3 id="surgery-title">Хирургическая стоматология</h3>
+                  <p>Удаление зубов и подготовка к имплантации.</p>
+                  <a class="button service-button" href="page.html" aria-label="Подробнее о хирургической стоматологии"><span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+              <article class="service-card" tabindex="-1">
+                <img src="img/services/implantation.webp" width="960" height="540" alt="" loading="lazy">
+                <div class="service-copy">
+                  <h3 id="implant-title">Имплантация</h3>
+                  <p>Консультация и план восстановления утраченных зубов.</p>
+                  <span class="button service-button" aria-hidden="true">→</span>
+                </div>
+              </article>
+              <article class="service-card" tabindex="-1">
+                <img src="img/services/periodontics.webp" width="960" height="540" alt="" loading="lazy">
+                <div class="service-copy">
+                  <h3 id="periodontics-title">Пародонтология</h3>
+                  <p>Диагностика и лечение заболеваний дёсен.</p>
+                  <span class="button service-button" aria-hidden="true">→</span>
+                </div>
+              </article>
+              <article class="service-card" tabindex="-1">
+                <img src="img/services/pediatric-dentistry-v2.webp" width="960" height="540" alt="" loading="lazy">
+                <div class="service-copy">
+                  <h3 id="pediatric-title">Детская стоматология</h3>
+                  <p>Профилактика и лечение зубов у детей.</p>
+                  <span class="button service-button" aria-hidden="true">→</span>
+                </div>
+              </article>
+              <article class="service-card" tabindex="-1">
+                <img src="img/services/orthodontics.webp" width="960" height="540" alt="" loading="lazy">
+                <div class="service-copy">
+                  <h3 id="braces-title">Ортодонтия</h3>
+                  <p>Диагностика прикуса и подбор способа его коррекции.</p>
+                  <span class="button service-button" aria-hidden="true">→</span>
+                </div>
+              </article>
             </div>
-          </article>
-          <article class="service-card">
-            <img src="img/implant.webp" width="180" height="108" alt="" loading="lazy">
-            <div class="service-copy">
-              <h3 id="implant-title">Имплантация</h3>
-              <p>Консультация и план восстановления утраченных зубов.</p>
-              <a class="button service-button" href="#appointment" data-book="service" aria-labelledby="service-book-label implant-title"><span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="service-card">
-            <img src="img/braces.webp" width="180" height="108" alt="" loading="lazy">
-            <div class="service-copy">
-              <h3 id="braces-title">Ортодонтия</h3>
-              <p>Диагностика прикуса и подбор способа его коррекции.</p>
-              <a class="button service-button" href="#appointment" data-book="service" aria-labelledby="service-book-label braces-title"><span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="service-card">
-            <img src="img/smile.webp" width="178" height="108" alt="" loading="lazy">
-            <div class="service-copy">
-              <h3 id="smile-title">Эстетическая стоматология</h3>
-              <p>Отбеливание и восстановление формы зубов.</p>
-              <a class="button service-button" href="#appointment" data-book="service" aria-labelledby="service-book-label smile-title"><span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+          </div>
+          <div class="service-arrows" hidden>
+            <button class="button carousel-arrow" type="button" aria-label="Предыдущая услуга" aria-controls="service-list"><span aria-hidden="true">←</span></button>
+            <button class="button carousel-arrow" type="button" aria-label="Следующая услуга" aria-controls="service-list"><span aria-hidden="true">→</span></button>
+          </div>
+          <p class="visually-hidden" role="status"></p>
         </div>
       </div>
     </section>

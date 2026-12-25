@@ -200,13 +200,22 @@ h3 { font-size: 1.3rem; line-height: 1.25; }
 .about-copy .button, .doctors .section-heading .button { margin-top: 1.5rem; }
 .services, .prices { background: var(--cream); }
 .services .section-heading h2 { max-width: none; }
-.service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 1.7vw, 1.8rem); margin-top: 2.1rem; }
+.service-slider { margin-top: 2.1rem; }
+.service-grid {
+  --carousel-visible: 4;
+  --carousel-gap: clamp(.85rem, 1.7vw, 1.8rem);
+  display: grid;
+  grid-template-columns: repeat(var(--carousel-visible), minmax(0, 1fr));
+  gap: var(--carousel-gap);
+}
+.service-arrows { display: flex; justify-content: flex-end; gap: .55rem; margin-top: 1rem; }
 .service-card { display: flex; flex-direction: column; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
-.service-card img { width: 100%; aspect-ratio: 1.68; object-fit: cover; }
+.service-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .service-copy { display: flex; flex: 1; flex-direction: column; align-items: start; padding: clamp(1rem, 1.8vw, 1.65rem); }
 .service-copy p { margin-top: .5rem; color: var(--muted); }
 .service-copy p { margin-bottom: 1rem; }
 .service-button { position: relative; align-self: end; width: 1.375rem; min-height: 1.375rem; margin-top: auto; padding: 0; font-size: .875rem; line-height: 1; }
+span.service-button { pointer-events: none; }
 .service-button::before { position: absolute; inset: -.375rem; content: ""; }
 .doctors, .prices-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr); align-items: center; gap: clamp(1.75rem, 4vw, 4.5rem); }
 .doctor-grid {
@@ -503,7 +512,7 @@ h3 { font-size: 1.3rem; line-height: 1.25; }
   .benefits li { font-size: min(.875rem, 15px); }
   .benefits li:nth-child(odd) { border-left: 0; }
   .benefits li:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-grid { --carousel-visible: 2; }
   .doctors, .prices-inner { grid-template-columns: 1fr; }
   .doctors h2 { max-width: none; font-size: min(clamp(2rem, 4vw, 40px), 8vw); }
   .doctors h2 br { display: none; }
@@ -594,7 +603,7 @@ h3 { font-size: 1.3rem; line-height: 1.25; }
 }
 
 @media (max-width: 27rem) {
-  .service-grid { grid-template-columns: 1fr; }
+  .service-grid { --carousel-visible: 1; }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

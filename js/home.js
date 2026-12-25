@@ -1,11 +1,13 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function createCarousel(carousel, label) {
-  const viewport = carousel.querySelector('.carousel-viewport');
-  const track = carousel.querySelector('.carousel-track');
+  const viewport = carousel?.querySelector('.carousel-viewport');
+  const track = viewport?.querySelector('.carousel-track');
+  const arrows = carousel?.querySelector('.carousel-arrow')?.parentElement;
+  const [previous, next] = arrows?.querySelectorAll('.carousel-arrow') ?? [];
+  if (!track || !previous || !next || track.children.length < 3) return null;
+
   const slides = [...track.children];
-  const arrows = carousel.querySelector('.carousel-arrow').parentElement;
-  const [previous, next] = arrows.querySelectorAll('.carousel-arrow');
   const status = carousel.querySelector('[role="status"]');
   const moves = [];
   let activeIndex = 0;
@@ -57,7 +59,7 @@ function createCarousel(carousel, label) {
       renderSlides();
       if (step) {
         activeIndex = slides.indexOf(track.children[1]);
-        status.textContent = `${label} ${activeIndex + 1} из ${slides.length}`;
+        if (status) status.textContent = `${label} ${activeIndex + 1} из ${slides.length}`;
       }
       playMove();
     }
@@ -136,9 +138,7 @@ function createCarousel(carousel, label) {
   });
   viewport.addEventListener('pointerdown', event => {
     if (expanded || !event.isPrimary || event.button !== 0 || finishMove || drag) return;
-    drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, startTime: event.timeStamp, horizontal: event.pointerType === 'mouse' };
-    viewport.classList.toggle('is-dragging', drag.horizontal);
-    viewport.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, startTime: event.timeStamp, horizontal: false };
   });
   viewport.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
@@ -152,13 +152,19 @@ function createCarousel(carousel, label) {
         return;
       }
       drag.horizontal = true;
+      viewport.setPointerCapture(event.pointerId);
       viewport.classList.add('is-dragging');
     }
     setOffset(clampOffset(horizontal));
   });
   viewport.addEventListener('pointerup', event => endDrag(event, false));
   viewport.addEventListener('pointercancel', event => endDrag(event, true));
-  viewport.addEventListener('lostpointercapture', event => endDrag(event, true));
+  viewport.addEventListener('lostpointercapture', event => {
+    if (event.target === viewport) endDrag(event, true);
+  });
+  viewport.addEventListener('pointerleave', event => {
+    if (!drag?.horizontal) endDrag(event, true);
+  });
 
   setExpanded(false);
   new ResizeObserver(() => {
@@ -171,8 +177,8 @@ function createCarousel(carousel, label) {
     }
   }).observe(viewport);
 
-  function showSlide(id) {
-    const index = slides.findIndex(slide => slide.id === id);
+  function showSlide(target) {
+    const index = slides.findIndex(slide => slide.contains(target));
     if (index === -1) return null;
     activeIndex = index;
     setExpanded(false);
@@ -182,92 +188,107 @@ function createCarousel(carousel, label) {
   return { setExpanded, showSlide };
 }
 
+const serviceCarousel = createCarousel(document.querySelector('.service-slider'), 'Первая услуга в ряду —');
 const doctorCarousel = createCarousel(document.querySelector('.doctor-slider'), 'Первый портрет в ряду —');
 
-function showDoctorFromHash() {
-  const id = location.hash.slice(1);
-  if (!id.startsWith('doctor-')) return false;
-  const doctor = doctorCarousel.showSlide(id);
-  if (!doctor) return false;
-  doctor.focus({ preventScroll: true });
-  doctor.scrollIntoView({ block: 'start' });
+function showSlideFromHash() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return false;
+  const service = target.closest('.service-card');
+  const carousel = service ? serviceCarousel : doctorCarousel;
+  const slide = carousel?.showSlide(target);
+  if (!slide) return false;
+  slide.focus({ preventScroll: true });
+  slide.scrollIntoView({ block: service ? 'center' : 'start' });
   return true;
 }
 
-window.addEventListener('hashchange', showDoctorFromHash);
+window.addEventListener('hashchange', showSlideFromHash);
 document.addEventListener('click', (event) => {
   const link = event.target.closest('.nav-submenu a');
   if (!link || link.href !== location.href || event.defaultPrevented || event.button !== 0 ||
       event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
-  if (showDoctorFromHash()) event.preventDefault();
+  if (showSlideFromHash()) event.preventDefault();
 }, { capture: true });
-showDoctorFromHash();
+showSlideFromHash();
 createCarousel(document.querySelector('.technology-slider'), 'Оборудование');
 
 const reviews = document.querySelector('.reviews-slider');
-const reviewTools = reviews.querySelector('.review-tools');
-const reviewToggle = reviews.querySelector('.reviews-all');
-const { setExpanded: setReviewsExpanded } = createCarousel(reviews, 'Отзыв');
+const reviewCarousel = createCarousel(reviews, 'Отзыв');
+if (reviewCarousel) {
+  const reviewTools = reviews.querySelector('.review-tools');
+  const reviewToggle = reviews.querySelector('.reviews-all');
 
-reviewToggle.addEventListener('click', () => {
-  const showAll = reviewToggle.getAttribute('aria-expanded') !== 'true';
-  reviewToggle.setAttribute('aria-expanded', String(showAll));
-  reviewToggle.firstChild.textContent = showAll ? 'Свернуть отзывы ' : 'Все отзывы ';
-  setReviewsExpanded(showAll);
-});
+  if (reviewTools) reviewTools.hidden = false;
+  reviewToggle?.addEventListener('click', () => {
+    const showAll = reviewToggle.getAttribute('aria-expanded') !== 'true';
+    reviewToggle.setAttribute('aria-expanded', String(showAll));
+    const label = showAll ? 'Свернуть отзывы ' : 'Все отзывы ';
+    const text = reviewToggle.firstChild;
+    if (text?.nodeType === Node.TEXT_NODE) text.textContent = label;
+    else reviewToggle.prepend(label);
+    reviewCarousel.setExpanded(showAll);
+  });
+}
 
-reviewTools.hidden = false;
+function initFaq(faq) {
+  const faqQuestions = faq?.querySelector('.faq-questions');
+  if (!faqQuestions) return;
 
-const faq = document.querySelector('.faq');
-const faqQuestions = faq.querySelector('.faq-questions');
-const faqPanels = [...faq.querySelectorAll('.faq-panel')];
-let activeQuestion = 0;
+  const faqPanels = [...faq.querySelectorAll('.faq-panel')];
+  if (!faqPanels.length || faqPanels.some(panel => !panel.id || !panel.querySelector('h3'))) return;
 
-const faqButtons = faqPanels.map((panel, index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'button faq-button';
-  button.id = `${panel.id}-button`;
-  button.textContent = panel.querySelector('h3').textContent;
-  button.setAttribute('aria-controls', panel.id);
-  panel.setAttribute('aria-labelledby', button.id);
-  button.addEventListener('click', () => {
-    activeQuestion = activeQuestion === index ? -1 : index;
-    renderFaq();
+  let activeQuestion = 0;
+
+  const faqButtons = faqPanels.map((panel, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button faq-button';
+    button.id = `${panel.id}-button`;
+    button.textContent = panel.querySelector('h3').textContent;
+    button.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('aria-labelledby', button.id);
+    button.addEventListener('click', () => {
+      activeQuestion = activeQuestion === index ? -1 : index;
+      renderFaq();
+      revealFaqButton(button);
+    });
+    return button;
+  });
+
+  function renderFaq() {
+    faqPanels.forEach((panel, index) => {
+      const open = index === activeQuestion;
+      faqButtons[index].setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('is-open', open);
+      panel.inert = !open;
+    });
+  }
+
+  function revealFaqButton(button) {
+    const rail = faqQuestions.getBoundingClientRect();
+    const bounds = button.getBoundingClientRect();
+    const left = Math.min(0, bounds.left - rail.left) + Math.max(0, bounds.right - rail.right);
+    if (left) faqQuestions.scrollBy({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+
+  faqQuestions.append(...faqButtons);
+  faqQuestions.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+    const index = faqButtons.indexOf(event.target);
+    if (index === -1) return;
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    event.preventDefault();
+    const button = faqButtons[(index + step + faqButtons.length) % faqButtons.length];
+    button.focus({ preventScroll: true });
     revealFaqButton(button);
   });
-  return button;
-});
 
-function renderFaq() {
-  faqPanels.forEach((panel, index) => {
-    const open = index === activeQuestion;
-    faqButtons[index].setAttribute('aria-expanded', String(open));
-    panel.classList.toggle('is-open', open);
-    panel.inert = !open;
-  });
+  renderFaq();
+  faq.classList.add('is-ready');
+  faqQuestions.hidden = false;
 }
 
-function revealFaqButton(button) {
-  const rail = faqQuestions.getBoundingClientRect();
-  const bounds = button.getBoundingClientRect();
-  const left = Math.min(0, bounds.left - rail.left) + Math.max(0, bounds.right - rail.right);
-  if (left) faqQuestions.scrollBy({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-}
-
-faqQuestions.append(...faqButtons);
-faqQuestions.addEventListener('keydown', event => {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-
-  const index = faqButtons.indexOf(event.target);
-  const step = event.key === 'ArrowRight' ? 1 : -1;
-  event.preventDefault();
-  const button = faqButtons[(index + step + faqButtons.length) % faqButtons.length];
-  button.focus({ preventScroll: true });
-  revealFaqButton(button);
-});
-
-renderFaq();
-faq.classList.add('is-ready');
-faqQuestions.hidden = false;
+initFaq(document.querySelector('.faq'));
